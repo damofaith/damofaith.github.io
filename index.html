@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oni Damilola Igbagbo</title>
+<meta name="claude:search" content="A personal academic website with an interactive opening chart, a filterable list of research papers, education, work history, code and contact links. The chart lets a visitor re-encode video clips and watch a deepfake detector lose its accuracy. Indigo, white and pink. Also called a portfolio, research homepage or online CV.">
+<meta name="description" content="Oni Damilola Igbagbo researches shortcut learning, deepfake detection and trustworthy multimodal AI. Papers, education, work and code.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Oni Damilola Igbagbo">
+<meta property="og:description" content="Research on shortcut learning, deepfake detection and trustworthy multimodal AI.">
+<style>
+@font-face{font-family:"Rethink Sans";src:url(fonts/rethink-sans.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12133a);--ink:light-dark(#17184a,#f1f0fb);--soft:light-dark(#54557f,#b9b9de);--line:light-dark(#d3d3e6,#383a78);--indigo:#2b2d8c;--pink:#ff9fb8;--link:light-dark(#2b2d8c,#ffb3c7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.in{max-width:1160px;margin:auto}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0 0 32px}
+h3,p,ul{margin:0}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ OPENING ============ -->
+<style>
+header{background:var(--indigo);color:#fff;padding:20px max(5vw,18px) clamp(40px,5vw,72px)}
+header a{color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:clamp(24px,4vw,56px)}
+nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.open{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center}
+h1{font-size:clamp(38px,5vw,60px);line-height:1;font-weight:800;letter-spacing:-.015em;margin:0 0 24px}
+.lead{font:400 clamp(20px,2vw,24px)/1.4 Literata,Georgia,serif;margin-bottom:20px}
+.now{color:#d9d9f5;max-width:46ch}
+figure{margin:0}
+svg{display:block;width:100%;height:auto}
+circle{transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.r{fill:#fff}.f{fill:var(--pink)}
+.ends{display:flex;justify-content:space-between;gap:16px;font-size:15px;color:#d9d9f5;margin:10px 0 18px}
+fieldset{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0;margin-bottom:8px;font-weight:600}
+fieldset label{position:relative;display:block}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+fieldset span{display:block;padding:10px 15px;border:1.5px solid #9c9dde;border-radius:4px;line-height:1.3}
+fieldset input:checked+span{background:#fff;color:var(--indigo);border-color:#fff;font-weight:600}
+fieldset input:focus-visible+span{outline:3px solid var(--pink);outline-offset:3px}
+figcaption{font-size:15px;color:#d9d9f5}
+#say{color:#fff;font-size:17px;min-height:3.1em;margin-bottom:8px}
+@media(max-width:820px){.open{grid-template-columns:minmax(0,1fr)}#say{min-height:4.7em}}
+</style>
+<header><div class="in">
+<nav aria-label="Sections"><a href="#research">Research</a><a href="#papers">Papers</a><a href="#education">Education</a><a href="#work">Work</a><a href="#code">Code</a><a href="#contact">Contact</a></nav>
+<div class="open">
+<div>
+<h1>Oni Damilola Igbagbo</h1>
+<p class="lead">I study how AI models get the right answer for the wrong reason, and how to catch them doing it.</p>
+<p class="now">I am a master's student in Information Science at the Japan Advanced Institute of Science and Technology (JAIST). My research covers deepfake detection, multimodal AI and cybersecurity.</p>
+</div>
+<figure>
+<svg id="cloth" viewBox="0 0 572 286" role="img" aria-label="334 dots, one per video clip, sorted by how fake a detector thinks each one is"></svg>
+<div class="ends"><span>Rated most real</span><span>Rated most fake</span></div>
+<fieldset id="enc"><legend>Give every clip the same video compression</legend>
+<label><input type="radio" name="enc" id="enc0" value="0" checked><span>None</span></label>
+<label><input type="radio" name="enc" id="enc1" value="1"><span>Light</span></label>
+<label><input type="radio" name="enc" id="enc2" value="2"><span>Standard</span></label>
+<label><input type="radio" name="enc" id="enc3" value="3"><span>Heavy</span></label>
+</fieldset>
+<p id="say" aria-live="polite">White clips are real and pink clips are fake. The detector sorts them almost perfectly, with an AUC of 0.998. Now try standard compression.</p>
+<figcaption>Results from my <a href="https://github.com/damofaith/fakeavceleb-audit">FakeAVCeleb audit</a>, for an EfficientNet-B0 detector. All 167 real test clips are shown with a random 167 of the 7,009 fakes. AUC uses every clip; 0.5 is a coin toss.</figcaption>
+</figure>
+</div>
+</div></header>
+
+<main>
+<!-- ============ RESEARCH ============ -->
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.three h3{font-size:22px;line-height:1.2;margin-bottom:10px}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research"><div class="in">
+<h2>Research</h2>
+<div class="three">
+<div><h3>Shortcuts in deepfake detection</h3><p>A detector can score highly by reading compression traces or silence at the start of a clip. I audit datasets and detectors to find out what was really learned.</p></div>
+<div><h3>Honest multimodal evaluation</h3><p>Adding text, audio and images together should help a model. I test whether it does, in skin lesion diagnosis, depression detection and verbal irony.</p></div>
+<div><h3>Security where resources are thin</h3><p>I work on fraud detection, digital trust in Nigeria, and vision systems that run on ordinary CPUs.</p></div>
+</div>
+</div></section>
+
+<!-- ============ PAPERS ============
+To add a paper, copy one <li>...</li> block and edit it.
+data-t is the topic: media, health, security or vision. -->
+<style>
+#papers{background:light-dark(#fdeef2,#1b1c52)}
+#pick{margin-bottom:28px}
+#pick span{border-color:light-dark(#8586b8,#7779c4)}
+#pick input:checked+span{background:light-dark(#2b2d8c,#fff);color:light-dark(#fff,#2b2d8c);border-color:transparent}
+#papers h3{font-size:22px;margin:40px 0 4px}
+#papers ul{list-style:none;padding:0}
+#papers li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:4px 20px;padding:20px 0;border-top:1px solid light-dark(#e6c3ce,#3d3f85)}
+#papers li[hidden]{display:none}
+time{font-weight:600;padding-top:2px}
+.t{font:500 20px/1.35 Literata,Georgia,serif;display:block;max-width:46em}
+.m{color:var(--soft);font-size:16px;margin-top:5px;max-width:75ch}
+@media(max-width:560px){#papers li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="papers"><div class="in">
+<h2>Papers</h2>
+<fieldset id="pick"><legend>Show</legend>
+<label><input type="radio" name="t" id="t0" value="" checked><span>Everything</span></label>
+<label><input type="radio" name="t" id="t1" value="media"><span>Deepfakes and multimodal AI</span></label>
+<label><input type="radio" name="t" id="t2" value="health"><span>Health</span></label>
+<label><input type="radio" name="t" id="t3" value="security"><span>Security and fraud</span></label>
+<label><input type="radio" name="t" id="t4" value="vision"><span>Computer vision</span></label>
+</fieldset>
+
+<div class="g"><h3>Published</h3><ul>
+<li data-t="health media"><time>2026</time><div><a class="t" href="https://doi.org/10.52417/ojps.v7i1.1201">Depression Detection via Question-Wise Uncertainty-Aware Multimodal Fusion</a><p class="m">O. D. Igbagbo, E. Nosamu, T. I. Odunayo, O. P. Godwin, U. S. Asuquo. Open Journal of Physical Science, 7(1), 34–47.</p></div></li>
+<li data-t="vision"><time>2026</time><div><a class="t" href="https://www.ajol.info/index.php/drjeit/article/view/328595">Adaptive Frame Sampling for CPU-Based Multi-Camera Person Re-ID</a><p class="m">Oni Damilola Igbagbo, Paul Okon, Ikeoluwa Taiwo Odunayo, Somtochukwu Chukwudubem Nnonyelu, Nosamu Emmanuel Ayobami. DRJEIT, 14(2).</p></div></li>
+<li data-t="media"><time>2026</time><div><a class="t" href="https://doi.org/10.15625/1813-9663/23021">Multimedia Multimodal Artificial Intelligence (MMAI): Foundations, Challenges, and Future Directions</a><p class="m">Le Hoang Son, Oni Damilola. Journal of Computer Science and Cybernetics, 42.</p></div></li>
+<li data-t="security"><time>2026</time><div><span class="t">From Risk to Trust: Cybersecurity Strategies for Building Digital Confidence in Nigeria</span><p class="m">Proceedings of the Nigerian Academy of Science, 19(1).</p></div></li>
+<li data-t="security"><time>2025</time><div><a class="t" href="https://doi.org/10.11648/j.stpp.20250902.16">An Unsupervised Machine Learning Framework for Fraud and Anomaly Detection in Nigerian Prepaid Electricity Transactions</a><p class="m">Oni Damilola, Okon Paul Godwin, Taiwo Ikeoluwa Odunayo, Akinyooye Demilade Emmanuel, Umoh Samuel Asuquo. Science, Technology &amp; Public Policy, 9(2), 127–134.</p></div></li>
+<li data-t="security"><time>2024</time><div><a class="t" href="https://journals.aun.edu.ng/index.php/files/article/download/90/73/166">Cyber Security Awareness in Developing Countries in Africa: Lessons from Nigeria</a><p class="m">Oni Damilola. American University of Nigeria, 2nd International Conference Proceeding.</p></div></li>
+<li data-t="health"><time>2023</time><div><a class="t" href="https://doi.org/10.54941/ahfe1003454">PBC-ML: Predicting Breast Cancer in Humans Using Machine Learning Approach</a><p class="m">Oni Damilola Igbagbo, Satyam Mishra, Vu Minh Phuc, Le Trung Thanh, Nguyen Ngoc Linh.</p></div></li>
+<li data-t="health"><time>2023</time><div><a class="t" href="https://www.researchgate.net/publication/372159240_VIS-NLP_Vaccination_Inventory_System_for_justified_user_using_Natural_Language_Processing">VIS-NLP: Vaccination Inventory System for Justified User Using Natural Language Processing</a><p class="m">Vu Minh Phuc, Satyam Mishra, Oni Damilola Igbagbo, Le Trung Thanh. Health Informatics and Biomedical Engineering Applications, 78, 88–94.</p></div></li>
+<li data-t="health"><time>2023</time><div><span class="t">Detecting Stroke in Human Beings Using Machine Learning</span><p class="m">Listed on my <a href="https://www.researchgate.net/profile/Damilola-Oni-6">ResearchGate profile</a>.</p></div></li>
+</ul></div>
+
+<div class="g"><h3>Conference presentations</h3><ul>
+<li data-t="media"><time>2026</time><div><span class="t">Beyond Accuracy: Diagnosing Compression-Based Shortcuts in Audio-Visual Deepfake Detection</span><p class="m">Nigerian Society of Engineers Conference, Maiduguri. Poster.</p></div></li>
+<li data-t="health media"><time>2026</time><div><span class="t">Residualized Evaluation Reveals Limited Visual-Clinical Fusion in Skin Lesion Diagnosis</span><p class="m">West African Conference on Biomedical Engineering, Abuja. Oral. To appear in IFMBE Proceedings.</p></div></li>
+<li data-t="media"><time>2026</time><div><span class="t">Modality Efficiency and Cross-Dataset Consistency in Multimodal Verbal Irony Recognition</span><p class="m">Oni Damilola Igbagbo. IEEE NIGERCON, Lagos.</p></div></li>
+</ul></div>
+
+<div class="g"><h3>Forthcoming</h3><ul>
+<li data-t="security"><time>In press</time><div><span class="t">Beyond Transaction Borders: Tabular and Graph-Based Machine Learning for Multi-Domain Financial Crime Detection</span><p class="m">With Oni Olubunmi Grace and Aderemi Rasheedat Toyin. FUJAFR.</p></div></li>
+</ul></div>
+</div></section>
+
+<!-- ============ EDUCATION AND WORK ============ -->
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(40px,7vw,104px)}
+.two article{padding:20px 0;border-top:1px solid var(--line)}
+.two h3{font-size:21px;line-height:1.25}
+.two article p{color:var(--soft);margin-top:4px}
+.two article p+p{color:var(--ink);margin-top:10px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in two">
+<div id="education"><h2>Education</h2>
+<article><h3>MSc, Information Science</h3><p>Japan Advanced Institute of Science and Technology, from October 2026</p><p>Monbukagakusho Honors Scholarship, 2026 to 2027.</p></article>
+<article><h3>BSc, Informatics and Computer Engineering</h3><p>Vietnam National University, International School, Hanoi, 2021 to 2026</p></article>
+<article><h3>BSc, Biochemistry</h3><p>Ekiti State University, Nigeria</p></article>
+</div>
+<div id="work"><h2>Work</h2>
+<article><h3>Research intern</h3><p>AI Research Center, Vietnam National University, Hanoi, 2024 to 2026</p><p>Computer vision and multimodal models for skin lesion diagnosis, depression detection and person re-identification.</p></article>
+<article><h3>English teacher, part-time</h3><p>Reach English, Hanoi, 2022 to 2026</p></article>
+<article><h3>Data analyst</h3><p>National Social Investment Programme, Nigeria</p></article>
+<article><h3>Intern</h3><p>Center for Biomedicine &amp; Public Health</p></article>
+<article><h3>Member</h3><p>Cybersecurity Association of Nigeria (CSEAN)</p></article>
+</div>
+</div></section>
+
+<!-- ============ CODE ============ -->
+<style>
+#code{background:var(--pink);color:#17184a}
+#code a{color:#17184a}
+#code .two h3{font-size:24px;margin-bottom:8px}
+</style>
+<section class="band" id="code"><div class="in">
+<h2>Code</h2>
+<div class="two">
+<div><h3><a href="https://github.com/damofaith/fakeavceleb-audit">fakeavceleb-audit</a></h3><p>The experiment behind the chart at the top of this page. It measures codec, bitrate, duration and silence across FakeAVCeleb, then checks which detectors depend on them.</p></div>
+<div><h3><a href="https://github.com/damofaith/xai-intrusion-detection">xai-intrusion-detection</a></h3><p>Classifies encrypted network traffic from flow metadata alone, using XGBoost, Random Forest and Isolation Forest. SHAP explains each model's predictions.</p></div>
+</div>
+</div></section>
+</main>
+
+<!-- ============ CONTACT ============ -->
+<style>
+footer{background:var(--indigo);color:#fff}
+footer a{color:#fff}
+.mail{font-size:clamp(20px,3vw,34px);font-weight:600;overflow-wrap:anywhere}
+footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:28px}
+footer li a{display:block;padding:10px 0}
+</style>
+<footer class="band" id="contact"><div class="in">
+<h2>Contact</h2>
+<p style="margin-bottom:12px">Write to me about research or collaboration.</p>
+<a class="mail" href="mailto:oni.damilola@jaist.ac.jp">oni.damilola@jaist.ac.jp</a>
+<ul><li><a href="https://github.com/damofaith">GitHub</a></li><li><a href="https://orcid.org/0000-0002-1460-7183">ORCID</a></li><li><a href="https://www.researchgate.net/profile/Damilola-Oni-6">ResearchGate</a></li><li><a href="https://www.linkedin.com/in/damilola-oni-b7a29b119/">LinkedIn</a></li></ul>
+</div></footer>
+
+<script>
+{
+// Each row is one clip: its place in the sorted order at none, light, standard and heavy compression.
+// The first 167 rows are real clips, the rest are fakes.
+const pos=[[163,158,268,316],[65,50,104,256],[29,22,46,93],[13,13,19,37],[71,60,215,260],[100,93,207,309],[40,26,84,97],[36,27,36,15],[144,110,189,249],[113,143,188,112],[151,98,234,255],[78,71,175,281],[87,114,224,141],[137,115,157,247],[116,118,219,303],[109,135,143,258],[0,0,0,21],[28,54,80,183],[149,146,265,312],[20,8,35,268],[85,139,244,232],[15,5,96,248],[122,87,61,123],[145,90,191,148],[7,17,8,9],[119,99,251,20],[147,128,263,220],[72,62,178,176],[3,34,106,177],[90,137,196,73],[160,164,267,287],[38,18,47,91],[16,7,40,114],[59,92,240,136],[146,160,298,257],[46,65,199,98],[111,69,158,94],[30,59,117,171],[2,3,5,34],[27,32,119,139],[51,68,83,42],[121,123,264,200],[23,23,27,26],[4,2,4,6],[165,168,285,313],[19,19,22,63],[1,1,1,0],[154,151,280,230],[35,24,93,175],[62,30,58,209],[95,105,112,137],[80,113,190,204],[6,31,25,87],[68,66,63,46],[123,81,221,191],[45,25,95,105],[12,4,20,4],[134,145,227,180],[141,144,223,160],[148,138,291,284],[24,51,62,61],[74,80,238,208],[120,97,246,185],[161,153,279,282],[22,70,49,271],[11,28,151,23],[130,148,274,226],[21,36,146,250],[33,20,26,41],[129,112,186,231],[34,39,16,49],[77,103,179,227],[153,159,218,274],[101,91,128,182],[81,127,163,264],[103,117,162,155],[132,131,103,135],[98,49,76,119],[73,67,144,31],[166,163,278,238],[92,73,166,150],[63,56,126,134],[138,108,154,222],[96,82,54,149],[167,167,288,277],[159,162,296,265],[26,53,23,51],[152,154,273,195],[56,64,67,60],[50,41,69,202],[64,134,205,252],[66,85,181,132],[83,57,141,47],[110,84,174,84],[105,94,56,164],[133,125,275,273],[94,119,102,156],[99,104,225,104],[61,33,43,214],[139,107,237,113],[57,48,89,22],[69,95,243,10],[125,133,213,224],[140,111,220,266],[48,43,52,92],[131,142,165,166],[112,86,242,187],[67,77,135,32],[107,150,239,75],[114,140,235,194],[91,74,82,198],[142,126,206,242],[5,29,13,188],[79,61,260,269],[31,40,161,267],[155,165,286,270],[89,152,123,219],[55,72,101,299],[17,14,91,278],[53,38,38,52],[43,55,73,76],[60,35,28,129],[128,83,136,181],[157,155,292,218],[115,79,164,16],[124,130,167,157],[143,132,241,206],[106,75,70,162],[104,102,232,48],[156,120,168,68],[10,12,41,83],[108,46,127,5],[32,21,44,19],[58,16,97,3],[39,44,53,121],[93,78,208,302],[9,9,9,18],[49,42,120,12],[42,47,111,147],[127,157,198,120],[25,11,12,27],[118,156,262,291],[135,106,132,58],[41,45,29,184],[170,178,312,300],[82,122,210,154],[14,6,24,110],[70,63,142,163],[164,161,289,212],[8,10,60,210],[18,52,59,225],[169,169,216,70],[97,149,115,126],[84,96,149,71],[88,109,109,173],[47,147,173,298],[37,76,122,145],[44,37,254,236],[52,89,145,237],[102,100,71,146],[117,88,116,216],[158,136,201,67],[75,58,150,100],[150,121,233,234],[86,124,148,246],[76,101,72,24],[126,141,247,203],[285,314,124,107],[211,216,323,293],[277,246,203,101],[193,207,194,179],[200,194,230,50],[316,320,305,315],[313,295,250,201],[267,274,327,327],[241,280,297,279],[224,204,299,235],[251,210,302,283],[174,172,113,211],[240,275,110,276],[292,272,311,167],[249,260,229,199],[218,249,14,38],[279,255,50,25],[289,304,155,310],[223,222,15,95],[226,220,131,33],[184,188,6,2],[244,271,314,295],[181,190,32,54],[194,211,211,36],[276,221,222,189],[136,116,77,168],[172,245,320,294],[247,268,182,207],[232,182,269,77],[204,231,147,158],[195,226,170,78],[273,283,39,39],[228,248,159,45],[317,301,290,215],[304,319,329,324],[306,287,107,117],[326,326,321,328],[191,187,55,89],[190,224,185,192],[250,261,21,88],[168,166,266,233],[322,322,322,296],[216,198,121,7],[321,312,271,311],[260,229,31,69],[299,244,66,140],[286,294,310,325],[243,289,204,17],[213,209,171,159],[333,333,138,169],[186,192,177,196],[248,230,209,131],[266,281,300,221],[324,323,304,301],[264,237,169,29],[196,179,249,81],[300,313,87,261],[265,199,184,142],[237,223,187,72],[294,288,248,289],[320,327,316,317],[235,251,100,133],[197,189,51,116],[215,264,48,275],[269,265,276,251],[330,332,258,262],[214,208,42,144],[245,296,261,205],[278,212,294,178],[255,306,315,240],[305,298,253,239],[259,218,118,172],[263,290,65,213],[311,276,301,286],[296,303,309,319],[318,330,34,153],[238,213,217,193],[258,256,287,305],[209,236,45,106],[225,233,282,125],[257,263,94,109],[192,299,330,331],[274,215,74,40],[217,235,11,30],[185,173,272,170],[328,328,88,297],[178,184,180,35],[312,316,313,326],[239,219,57,65],[329,331,284,304],[301,311,108,263],[262,259,283,285],[323,308,306,322],[307,315,319,320],[182,174,129,174],[281,300,303,244],[242,228,134,8],[187,241,200,186],[229,181,92,82],[179,180,133,79],[219,206,10,64],[198,177,259,306],[331,324,139,197],[254,273,295,321],[302,285,99,74],[177,176,85,243],[261,240,270,314],[295,292,153,86],[314,309,140,128],[287,279,137,111],[212,203,114,108],[221,282,202,254],[231,247,318,288],[297,269,228,96],[206,183,152,245],[220,307,333,329],[253,293,332,333],[275,278,18,43],[309,277,308,228],[234,201,236,241],[203,186,78,44],[233,253,281,290],[256,225,176,90],[282,257,231,118],[202,232,30,57],[208,185,68,14],[236,214,160,85],[303,252,90,80],[288,239,86,161],[180,267,328,332],[298,310,325,323],[162,129,195,56],[252,238,79,99],[270,243,214,127],[246,250,256,272],[230,242,293,143],[293,270,75,103],[280,195,98,53],[207,200,183,190],[310,318,105,217],[222,202,33,229],[272,286,257,223],[268,191,192,165],[284,284,37,62],[271,291,255,280],[201,227,252,152],[290,266,212,253],[176,175,81,115],[54,15,7,11],[173,171,172,66],[189,196,2,1],[291,262,17,55],[210,197,277,292],[199,205,64,138],[188,217,193,259],[325,321,331,330],[171,170,125,124],[283,297,245,151],[308,302,3,13],[315,305,130,122],[227,234,156,28],[332,329,307,308],[205,193,226,130],[327,325,197,59],[175,258,317,102],[183,254,326,318],[319,317,324,307]];
+const say=["White clips are real and pink clips are fake. The detector sorts them almost perfectly, with an AUC of 0.998. Now try standard compression.",
+"Light compression barely matters. AUC is 0.995.",
+"The order falls apart. AUC drops to 0.605, which suggests the detector was leaning on compression traces.",
+"AUC is 0.552, close to guessing."];
+const svg=document.getElementById('cloth'),at=p=>`translate(${Math.floor(p/13)*22+11}px,${p%13*22+11}px)`;
+svg.innerHTML=pos.map((p,i)=>`<circle r="8" class="${i<167?'r':'f'}" style="transform:${at(p[0])}"/>`).join('');
+const dots=[...svg.children];
+document.getElementById('enc').addEventListener('change',e=>{
+  const k=+e.target.value;
+  dots.forEach((d,i)=>d.style.transform=at(pos[i][k]));
+  document.getElementById('say').textContent=say[k];
+});
+document.getElementById('pick').addEventListener('change',e=>{
+  const t=e.target.value;
+  document.querySelectorAll('#papers .g').forEach(g=>{
+    let n=0;
+    g.querySelectorAll('li').forEach(l=>{l.hidden=!!t&&!l.dataset.t.split(' ').includes(t);n+=!l.hidden});
+    g.hidden=!n;
+  });
+});
+}
+</script>
+</body>
+</html>
